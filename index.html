@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070a12" />
+    <meta
+      name="description"
+      content="弹斗场 Rebound Duel：选择两名角色，观看他们在反弹竞技场中自动对决。"
+    />
+    <title>弹斗场 · Rebound Duel</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b1020'/%3E%3Ccircle cx='24' cy='34' r='13' fill='%23ff4664'/%3E%3Ccircle cx='41' cy='29' r='13' fill='%239068ff'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app" id="app">
+      <header class="masthead">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"><i></i></span>
+          <div class="brand-text">
+            <p class="brand-kicker">AUTO BATTLE ARENA</p>
+            <h1>弹斗场 <span>Rebound Duel</span></h1>
+          </div>
+        </div>
+        <p class="masthead-copy">双球自动对决 · 固定步长模拟 · 可复现种子</p>
+        <div class="masthead-actions">
+          <button
+            class="ghost-btn"
+            id="btn-spectate"
+            type="button"
+            data-action="spectate"
+            aria-pressed="false"
+            title="隐藏外围界面，仅保留场地与对战 HUD（快捷键 S）"
+          >
+            <span aria-hidden="true">▣</span><span id="btn-spectate-label">纯观战</span>
+          </button>
+          <button
+            class="ghost-btn"
+            id="btn-mute"
+            type="button"
+            data-action="mute"
+            aria-pressed="false"
+            title="切换程序合成音效静音（快捷键 M）"
+          >
+            <span aria-hidden="true" id="btn-mute-icon">♪</span><span id="btn-mute-label">声音 开</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="stage-panel" aria-label="对战区域">
+          <div class="hud" id="hud" aria-label="对战信息">
+            <div class="hud-fighter" id="hud-fighter-0" data-slot="0"></div>
+            <div class="hud-center">
+              <span class="hud-status" id="hud-status" data-status="running">自动对战中</span>
+              <strong class="hud-time" id="hud-time" aria-label="当前比赛时间">00:00.0</strong>
+              <span class="hud-seed">种子 <b id="hud-seed">—</b></span>
+            </div>
+            <div class="hud-fighter" id="hud-fighter-1" data-slot="1"></div>
+          </div>
+
+          <div class="stage" id="stage">
+            <canvas
+              id="arena-canvas"
+              width="1280"
+              height="1280"
+              role="img"
+              aria-label="正方形小球自动战斗场地：两名角色自动运动、碰撞并释放技能。"
+            ></canvas>
+            <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+            <div class="result-overlay" id="result-overlay" hidden>
+              <div class="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+                <p class="result-kicker" id="result-kicker">对战结束</p>
+                <h2 class="result-title" id="result-title">—</h2>
+                <p class="result-reason" id="result-reason"></p>
+                <div class="result-hp" id="result-hp"></div>
+                <div class="result-actions">
+                  <button class="btn btn--primary" id="btn-rematch" type="button" data-action="rematch">
+                    再战（同种子）
+                  </button>
+                  <button class="btn" id="btn-rematch-new" type="button" data-action="rematch-new-seed">
+                    换种子再战
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="stage-foot">
+            <span id="arena-desc"></span>
+            <span class="stage-foot__meta">固定步长 1/120s · 同种子与配置可复现</span>
+          </div>
+        </section>
+
+        <section class="control-panel" id="control-panel" aria-label="对战控制">
+          <div class="panel-title">
+            <h2>对战控制</h2>
+            <span class="status-pill" id="session-pill" data-status="running">自动对战</span>
+          </div>
+
+          <div class="control-actions">
+            <button class="btn btn--primary" id="btn-toggle" type="button" data-action="toggle">
+              <span aria-hidden="true" id="btn-toggle-icon">❚❚</span>
+              <span id="btn-toggle-label">暂停</span>
+            </button>
+            <button class="btn" id="btn-restart" type="button" data-action="restart" title="用当前种子与配置重新开始（快捷键 R）">
+              <span aria-hidden="true">↻</span><span>重新开始</span>
+            </button>
+            <button class="btn" id="btn-new-seed" type="button" data-action="new-seed">
+              <span aria-hidden="true">⚄</span><span>随机新种子</span>
+            </button>
+          </div>
+
+          <div class="control-block">
+            <div class="control-label-row">
+              <span class="row-label" id="speed-label">播放速度</span>
+              <span class="row-value" id="speed-readout">1×</span>
+            </div>
+            <div class="segmented" id="speed-group" role="group" aria-labelledby="speed-label"></div>
+          </div>
+
+          <div class="control-block">
+            <label class="row-label" for="seed-input">对战种子</label>
+            <div class="seed-box">
+              <input
+                class="seed-input"
+                id="seed-input"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                maxlength="10"
+                autocomplete="off"
+                spellcheck="false"
+                aria-describedby="seed-hint"
+              />
+              <button class="btn btn--compact" id="btn-apply-seed" type="button" data-action="apply-seed">
+                应用并重开
+              </button>
+            </div>
+            <p class="hint" id="seed-hint">0–4294967295 的整数。相同种子与配置会复现同一场对战；回车可快速应用。</p>
+          </div>
+
+          <div class="panel-divider"></div>
+          <div class="setup-title">对局配置</div>
+          <div class="setup-grid">
+            <label class="field">
+              <span>角色 A</span>
+              <select class="select" id="fighter-a" aria-label="角色 A"></select>
+            </label>
+            <label class="field">
+              <span>角色 B</span>
+              <select class="select" id="fighter-b" aria-label="角色 B"></select>
+            </label>
+            <label class="field field--wide">
+              <span>竞技场</span>
+              <select class="select" id="arena-select" aria-label="竞技场"></select>
+            </label>
+          </div>
+          <p class="hint">更换角色或场景会以当前种子立即重新开局；允许同角色镜像对战。</p>
+
+          <div class="shortcut-row" aria-label="键盘快捷键">
+            <span><kbd>空格</kbd> 暂停 / 继续</span>
+            <span><kbd>R</kbd> 重开</span>
+            <span><kbd>M</kbd> 静音</span>
+            <span><kbd>S</kbd> 纯观战</span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <span>原生 ES Modules · Canvas 2D · Web Audio 合成音效 · 零第三方运行依赖</span>
+      </footer>
+
+      <button class="spectate-exit" id="spectate-exit" type="button" data-action="exit-spectate" aria-label="退出纯观战模式">
+        退出观战 <kbd>Esc</kbd>
+      </button>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

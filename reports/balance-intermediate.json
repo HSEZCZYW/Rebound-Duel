@@ -1,0 +1,336 @@
+{
+  "schemaVersion": 1,
+  "label": "中间配置（steering=0.6, fangLength=28, fanAngle=30）",
+  "generatedAt": "2026-12-22T09:55:23.144Z",
+  "seedStart": 1000,
+  "seedEnd": 1239,
+  "games": 240,
+  "fixedSeeds": {
+    "start": 1000,
+    "end": 1239,
+    "count": 240,
+    "note": "对局种子即这些整数；相同种子与配置逐事件一致"
+  },
+  "matchup": {
+    "p1": {
+      "id": "vampire",
+      "name": "吸血鬼"
+    },
+    "p2": {
+      "id": "magician",
+      "name": "魔术师"
+    },
+    "arenaId": "square",
+    "arenaName": "正方形竞技场"
+  },
+  "runtimeMs": 1937,
+  "msPerGame": 8.07,
+  "config": {
+    "simulation": {
+      "fixedDt": 0.008333333333333333,
+      "maxMatchTime": 120,
+      "maxFrameDelta": 0.05,
+      "maxStepsPerAdvance": 48,
+      "ballRestitution": 1,
+      "wallRestitution": 1,
+      "speedCapFactor": 1.5,
+      "minSpeedFactor": 0.35,
+      "collisionIterations": 3
+    },
+    "battle": {
+      "initialAimJitter": 0.46,
+      "steeringRate": 0.6
+    },
+    "characters": {
+      "vampire": {
+        "maxHp": 100,
+        "radius": 24,
+        "speed": 240,
+        "mass": 1,
+        "skill": {
+          "id": "bloodBite",
+          "name": "血之咬合",
+          "cooldown": 2.4,
+          "controlTime": 0.8,
+          "drainRatio": 0.03,
+          "drainInterval": 0.2,
+          "healMultiplier": 1,
+          "fangLength": 28,
+          "fangBaseOffset": 11,
+          "fangSpread": 8,
+          "fangTipSpread": 5,
+          "fangHitRadius": 4.5,
+          "fangTurnRate": 9,
+          "holdDistance": 46,
+          "releaseSpeed": 240
+        }
+      },
+      "magician": {
+        "maxHp": 100,
+        "radius": 24,
+        "speed": 240,
+        "mass": 1,
+        "skill": {
+          "id": "fateCards",
+          "name": "命运之牌",
+          "castInterval": 1.6,
+          "initialCooldown": 0.8,
+          "countMin": 1,
+          "countMax": 4,
+          "rankMin": 1,
+          "rankMax": 13,
+          "baseDamage": 4,
+          "highRankThreshold": 10,
+          "highRankBonus": 2,
+          "cardSpeed": 440,
+          "fanAngleDeg": 30,
+          "cardBounces": 1,
+          "cardLifetime": 2.5,
+          "cardWidth": 22,
+          "cardHeight": 32,
+          "hitWidthScale": 0.9,
+          "wallClearanceScale": 0.85,
+          "spinAmplitude": 0.2,
+          "spinSpeed": 7,
+          "revealDuration": 0.9
+        }
+      }
+    },
+    "arenas": {
+      "square": {
+        "width": 640,
+        "height": 640
+      }
+    },
+    "defaultMatch": {
+      "seed": 20261222,
+      "fighterIds": [
+        "vampire",
+        "magician"
+      ],
+      "arenaId": "square"
+    },
+    "ui": {
+      "speeds": [
+        0.5,
+        1,
+        2,
+        4
+      ],
+      "defaultSpeed": 1,
+      "hudUpdateInterval": 0.05
+    }
+  },
+  "outcomes": {
+    "p1Wins": 138,
+    "p2Wins": 102,
+    "draws": 0,
+    "p1WinRate": 0.575,
+    "p2WinRate": 0.425,
+    "drawRate": 0,
+    "nonDrawWinRateP1": 0.575,
+    "nonDrawWinRateP2": 0.425,
+    "timeouts": 0,
+    "timeoutRate": 0,
+    "timeoutsByWinner": {
+      "p1": 0,
+      "p2": 0,
+      "draw": 0
+    },
+    "knockouts": 240,
+    "knockoutRate": 1
+  },
+  "durationSeconds": {
+    "min": 22.508,
+    "max": 80.617,
+    "mean": 42.549,
+    "median": 41.462,
+    "stdev": 8.997,
+    "p10": 32.613,
+    "p25": 36.098,
+    "p75": 48.354,
+    "p90": 54.255,
+    "target20to90Count": 240,
+    "target20to90Rate": 1,
+    "histogram": [
+      {
+        "label": "0–15 秒",
+        "min": 0,
+        "max": 15,
+        "count": 0,
+        "share": 0
+      },
+      {
+        "label": "15–30 秒",
+        "min": 15,
+        "max": 30,
+        "count": 13,
+        "share": 0.05416666666666667
+      },
+      {
+        "label": "30–45 秒",
+        "min": 30,
+        "max": 45,
+        "count": 143,
+        "share": 0.5958333333333333
+      },
+      {
+        "label": "45–60 秒",
+        "min": 45,
+        "max": 60,
+        "count": 75,
+        "share": 0.3125
+      },
+      {
+        "label": "60–75 秒",
+        "min": 60,
+        "max": 75,
+        "count": 8,
+        "share": 0.03333333333333333
+      },
+      {
+        "label": "75–90 秒",
+        "min": 75,
+        "max": 90,
+        "count": 1,
+        "share": 0.004166666666666667
+      },
+      {
+        "label": "90–105 秒",
+        "min": 90,
+        "max": 105,
+        "count": 0,
+        "share": 0
+      },
+      {
+        "label": "105–120 秒",
+        "min": 105,
+        "max": 120,
+        "count": 0,
+        "share": 0
+      }
+    ]
+  },
+  "skills": {
+    "vampire": {
+      "bites": {
+        "total": 1909,
+        "perGame": 7.9542,
+        "min": 2,
+        "max": 9
+      },
+      "drainTicks": {
+        "total": 7336,
+        "perGame": 30.5667,
+        "min": 8,
+        "max": 34
+      },
+      "drainDamage": {
+        "total": 21732,
+        "perGame": 90.55,
+        "min": 24,
+        "max": 100
+      },
+      "drainHealAmount": {
+        "total": 18513,
+        "perGame": 77.1375,
+        "min": 4,
+        "max": 88
+      },
+      "fullBites": {
+        "total": 1765,
+        "perGame": 7.3542,
+        "min": 2,
+        "max": 8
+      },
+      "averageDrainPerBite": 11.384,
+      "averageHealPerBite": 9.6977
+    },
+    "magician": {
+      "casts": {
+        "total": 6110,
+        "perGame": 25.4583,
+        "min": 14,
+        "max": 49
+      },
+      "cardsThrown": {
+        "total": 15363,
+        "perGame": 64.0125,
+        "min": 34,
+        "max": 110
+      },
+      "cardsPerCast": 2.5144,
+      "highCardsThrown": {
+        "total": 4783,
+        "perGame": 19.9292,
+        "min": 8,
+        "max": 35,
+        "rate": 0.3113
+      },
+      "cardHits": {
+        "total": 8212,
+        "perGame": 34.2167,
+        "min": 21,
+        "max": 42,
+        "rate": 0.5345
+      },
+      "highCardHits": {
+        "total": 2565,
+        "perGame": 10.6875,
+        "min": 4,
+        "max": 19,
+        "rate": 0.3123
+      },
+      "cardDamage": {
+        "total": 37841,
+        "perGame": 157.6708,
+        "min": 100,
+        "max": 184,
+        "averagePerHit": 4.608,
+        "averagePerCast": 6.1933
+      },
+      "cardBounces": {
+        "total": 7700,
+        "perGame": 32.0833,
+        "min": 8,
+        "max": 72
+      },
+      "cardsExpiredByLifetime": {
+        "total": 1377,
+        "perGame": 5.7375,
+        "min": 0,
+        "max": 20
+      },
+      "cardsDestroyedByWall": {
+        "total": 5449,
+        "perGame": 22.7042,
+        "min": 4,
+        "max": 58
+      },
+      "rankCounts": [
+        1168,
+        1169,
+        1160,
+        1174,
+        1230,
+        1169,
+        1164,
+        1193,
+        1153,
+        1215,
+        1177,
+        1176,
+        1215
+      ]
+    }
+  },
+  "balanceChecks": {
+    "winRate40to60": true,
+    "durationMostly20to90": true,
+    "noAnomalies": true
+  },
+  "anomalies": {
+    "count": 0,
+    "items": []
+  }
+}

@@ -1,0 +1,1442 @@
+{
+  "schemaVersion": 1,
+  "label": "近战×远程基础定位交叉筛查",
+  "generatedAt": "2026-12-23T14:06:13.670Z",
+  "arenaId": "square",
+  "seeds": [
+    1000,
+    2000
+  ],
+  "orientations": [
+    "melee-p1",
+    "melee-p2"
+  ],
+  "pairingCount": 70,
+  "gamesPerPair": 4,
+  "totalGames": 280,
+  "runtimeMs": 4311,
+  "config": {
+    "simulation": {
+      "fixedDt": 0.008333333333333333,
+      "maxMatchTime": 120,
+      "speedCapFactor": 1.5,
+      "minSpeedFactor": 0.35,
+      "speedRecoveryRate": 2.5
+    },
+    "battle": {
+      "initialAimJitter": 0.46,
+      "steeringRate": 0.6
+    },
+    "combat": {
+      "basicAttack": {
+        "mode": "melee",
+        "damage": 4,
+        "cooldown": 0.65,
+        "reach": 8,
+        "knockback": 0
+      },
+      "rangedBasicAttack": {
+        "mode": "ranged",
+        "damage": 2,
+        "cooldown": 1.1,
+        "range": 480,
+        "speed": 500,
+        "hitRadius": 5,
+        "lifetime": 1.05,
+        "maxBounces": 0,
+        "muzzleOffset": 2,
+        "lead": 1,
+        "knockback": 0
+      }
+    },
+    "meleeRoster": [
+      {
+        "id": "vampire",
+        "name": "吸血鬼",
+        "maxHp": 120,
+        "speed": 300,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 0.65,
+          "reach": 8,
+          "knockback": 0
+        }
+      },
+      {
+        "id": "lancer",
+        "name": "枪骑士",
+        "maxHp": 122,
+        "speed": 300,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 0.65,
+          "reach": 8,
+          "knockback": 0
+        }
+      },
+      {
+        "id": "guardian",
+        "name": "铁卫",
+        "maxHp": 135,
+        "speed": 285,
+        "radius": 26,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 0.65,
+          "reach": 8,
+          "knockback": 0
+        }
+      },
+      {
+        "id": "blade_dancer",
+        "name": "双刃舞者",
+        "maxHp": 112,
+        "speed": 315,
+        "radius": 23,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 0.65,
+          "reach": 8,
+          "knockback": 0
+        }
+      },
+      {
+        "id": "phantom",
+        "name": "幻影刺客",
+        "maxHp": 112,
+        "speed": 325,
+        "radius": 22,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 0.65,
+          "reach": 8,
+          "knockback": 0
+        }
+      },
+      {
+        "id": "web_hunter",
+        "name": "织网猎手",
+        "maxHp": 116,
+        "speed": 305,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 0.65,
+          "reach": 8,
+          "knockback": 0
+        }
+      },
+      {
+        "id": "counterpuncher",
+        "name": "反击武者",
+        "maxHp": 130,
+        "speed": 295,
+        "radius": 25,
+        "basicAttack": {
+          "mode": "melee",
+          "damage": 4,
+          "cooldown": 1.1,
+          "reach": 16,
+          "knockback": 120
+        }
+      }
+    ],
+    "rangedRoster": [
+      {
+        "id": "magician",
+        "name": "魔术师",
+        "maxHp": 96,
+        "speed": 215,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "arcane"
+        }
+      },
+      {
+        "id": "demolitionist",
+        "name": "爆破手",
+        "maxHp": 94,
+        "speed": 210,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "ember"
+        }
+      },
+      {
+        "id": "poisoner",
+        "name": "毒药师",
+        "maxHp": 90,
+        "speed": 215,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "poison"
+        }
+      },
+      {
+        "id": "frost_mage",
+        "name": "冰术师",
+        "maxHp": 90,
+        "speed": 210,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "frost"
+        }
+      },
+      {
+        "id": "stormcaller",
+        "name": "雷术师",
+        "maxHp": 94,
+        "speed": 210,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "lightning"
+        }
+      },
+      {
+        "id": "boomeranger",
+        "name": "回旋猎手",
+        "maxHp": 96,
+        "speed": 225,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "disc"
+        }
+      },
+      {
+        "id": "engineer",
+        "name": "工程师",
+        "maxHp": 94,
+        "speed": 205,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "gear"
+        }
+      },
+      {
+        "id": "cannoneer",
+        "name": "重炮手",
+        "maxHp": 100,
+        "speed": 195,
+        "radius": 26,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "shell"
+        }
+      },
+      {
+        "id": "magnetist",
+        "name": "磁力师",
+        "maxHp": 96,
+        "speed": 220,
+        "radius": 24,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "magnet"
+        }
+      },
+      {
+        "id": "swarmkeeper",
+        "name": "蜂群使",
+        "maxHp": 90,
+        "speed": 215,
+        "radius": 23,
+        "basicAttack": {
+          "mode": "ranged",
+          "damage": 2,
+          "cooldown": 1.1,
+          "range": 480,
+          "speed": 500,
+          "hitRadius": 5,
+          "lifetime": 1.05,
+          "maxBounces": 0,
+          "visual": "honey"
+        }
+      }
+    ]
+  },
+  "overall": {
+    "meleeWins": 124,
+    "rangedWins": 156,
+    "draws": 0,
+    "timeouts": 0,
+    "knockouts": 280,
+    "meleeWinRate": 0.4429,
+    "rangedWinRate": 0.5571,
+    "drawRate": 0,
+    "meleeNonDrawWinRate": 0.4429,
+    "rangedNonDrawWinRate": 0.5571
+  },
+  "durationSeconds": {
+    "overall": {
+      "min": 9.042,
+      "max": 85.45,
+      "mean": 32.447,
+      "median": 28.862,
+      "p10": 17.732,
+      "p90": 52.697
+    },
+    "whenMeleeWins": {
+      "min": 14.508,
+      "max": 85.45,
+      "mean": 37.622,
+      "median": 34.754,
+      "p10": 20.943,
+      "p90": 60.909
+    },
+    "whenRangedWins": {
+      "min": 9.042,
+      "max": 79.125,
+      "mean": 28.334,
+      "median": 25.617,
+      "p10": 16.717,
+      "p90": 41.083
+    }
+  },
+  "balanceChecks": {
+    "bothRolesWithin40to60": true,
+    "noAnomalies": true,
+    "withinGameBudget": true
+  },
+  "extremes": {
+    "threshold": 0.35,
+    "strong": [
+      "swarmkeeper",
+      "poisoner",
+      "frost_mage",
+      "boomeranger",
+      "guardian",
+      "vampire"
+    ],
+    "weak": [
+      "blade_dancer",
+      "engineer",
+      "web_hunter",
+      "demolitionist",
+      "stormcaller"
+    ],
+    "highest": [
+      {
+        "id": "swarmkeeper",
+        "role": "ranged",
+        "winRate": 0.9643
+      },
+      {
+        "id": "poisoner",
+        "role": "ranged",
+        "winRate": 0.8929
+      },
+      {
+        "id": "frost_mage",
+        "role": "ranged",
+        "winRate": 0.7857
+      }
+    ],
+    "lowest": [
+      {
+        "id": "stormcaller",
+        "role": "ranged",
+        "winRate": 0
+      },
+      {
+        "id": "demolitionist",
+        "role": "ranged",
+        "winRate": 0.0357
+      },
+      {
+        "id": "web_hunter",
+        "role": "melee",
+        "winRate": 0.175
+      }
+    ]
+  },
+  "characters": [
+    {
+      "id": "vampire",
+      "name": "吸血鬼",
+      "role": "melee",
+      "games": 40,
+      "wins": 27,
+      "losses": 13,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.675,
+      "nonDrawWinRate": 0.675,
+      "durationMean": 28.634,
+      "extreme": true
+    },
+    {
+      "id": "lancer",
+      "name": "枪骑士",
+      "role": "melee",
+      "games": 40,
+      "wins": 16,
+      "losses": 24,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.4,
+      "nonDrawWinRate": 0.4,
+      "durationMean": 20.833,
+      "extreme": false
+    },
+    {
+      "id": "guardian",
+      "name": "铁卫",
+      "role": "melee",
+      "games": 40,
+      "wins": 28,
+      "losses": 12,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.7,
+      "nonDrawWinRate": 0.7,
+      "durationMean": 46.5,
+      "extreme": true
+    },
+    {
+      "id": "blade_dancer",
+      "name": "双刃舞者",
+      "role": "melee",
+      "games": 40,
+      "wins": 10,
+      "losses": 30,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.25,
+      "nonDrawWinRate": 0.25,
+      "durationMean": 35.964,
+      "extreme": true
+    },
+    {
+      "id": "phantom",
+      "name": "幻影刺客",
+      "role": "melee",
+      "games": 40,
+      "wins": 17,
+      "losses": 23,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.425,
+      "nonDrawWinRate": 0.425,
+      "durationMean": 22.645,
+      "extreme": false
+    },
+    {
+      "id": "web_hunter",
+      "name": "织网猎手",
+      "role": "melee",
+      "games": 40,
+      "wins": 7,
+      "losses": 33,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.175,
+      "nonDrawWinRate": 0.175,
+      "durationMean": 40.042,
+      "extreme": true
+    },
+    {
+      "id": "counterpuncher",
+      "name": "反击武者",
+      "role": "melee",
+      "games": 40,
+      "wins": 19,
+      "losses": 21,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.475,
+      "nonDrawWinRate": 0.475,
+      "durationMean": 32.514,
+      "extreme": false
+    },
+    {
+      "id": "magician",
+      "name": "魔术师",
+      "role": "ranged",
+      "games": 28,
+      "wins": 18,
+      "losses": 10,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.6429,
+      "nonDrawWinRate": 0.6429,
+      "durationMean": 31.099,
+      "extreme": false
+    },
+    {
+      "id": "demolitionist",
+      "name": "爆破手",
+      "role": "ranged",
+      "games": 28,
+      "wins": 1,
+      "losses": 27,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.0357,
+      "nonDrawWinRate": 0.0357,
+      "durationMean": 41.18,
+      "extreme": true
+    },
+    {
+      "id": "poisoner",
+      "name": "毒药师",
+      "role": "ranged",
+      "games": 28,
+      "wins": 25,
+      "losses": 3,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.8929,
+      "nonDrawWinRate": 0.8929,
+      "durationMean": 21.923,
+      "extreme": true
+    },
+    {
+      "id": "frost_mage",
+      "name": "冰术师",
+      "role": "ranged",
+      "games": 28,
+      "wins": 22,
+      "losses": 6,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.7857,
+      "nonDrawWinRate": 0.7857,
+      "durationMean": 31.782,
+      "extreme": true
+    },
+    {
+      "id": "stormcaller",
+      "name": "雷术师",
+      "role": "ranged",
+      "games": 28,
+      "wins": 0,
+      "losses": 28,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0,
+      "nonDrawWinRate": 0,
+      "durationMean": 43.596,
+      "extreme": true
+    },
+    {
+      "id": "boomeranger",
+      "name": "回旋猎手",
+      "role": "ranged",
+      "games": 28,
+      "wins": 21,
+      "losses": 7,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.75,
+      "nonDrawWinRate": 0.75,
+      "durationMean": 31.938,
+      "extreme": true
+    },
+    {
+      "id": "engineer",
+      "name": "工程师",
+      "role": "ranged",
+      "games": 28,
+      "wins": 6,
+      "losses": 22,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.2143,
+      "nonDrawWinRate": 0.2143,
+      "durationMean": 38.391,
+      "extreme": true
+    },
+    {
+      "id": "cannoneer",
+      "name": "重炮手",
+      "role": "ranged",
+      "games": 28,
+      "wins": 18,
+      "losses": 10,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.6429,
+      "nonDrawWinRate": 0.6429,
+      "durationMean": 32.101,
+      "extreme": false
+    },
+    {
+      "id": "magnetist",
+      "name": "磁力师",
+      "role": "ranged",
+      "games": 28,
+      "wins": 18,
+      "losses": 10,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.6429,
+      "nonDrawWinRate": 0.6429,
+      "durationMean": 27.129,
+      "extreme": false
+    },
+    {
+      "id": "swarmkeeper",
+      "name": "蜂群使",
+      "role": "ranged",
+      "games": 28,
+      "wins": 27,
+      "losses": 1,
+      "draws": 0,
+      "timeouts": 0,
+      "winRate": 0.9643,
+      "nonDrawWinRate": 0.9643,
+      "durationMean": 25.335,
+      "extreme": true
+    }
+  ],
+  "pairs": [
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 32.794
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 33.569
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 17.737
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 34.387
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 32.925
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 33.615
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 27.719
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 27.283
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 23.723
+    },
+    {
+      "meleeId": "vampire",
+      "meleeName": "吸血鬼",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 22.583
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 23.635
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 23.404
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 10.64
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 21.031
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 24.673
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 20.623
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 19.327
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 22.783
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 2,
+      "rangedWins": 2,
+      "draws": 0,
+      "durationMean": 23.267
+    },
+    {
+      "meleeId": "lancer",
+      "meleeName": "枪骑士",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 18.944
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 48.521
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 47.29
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 40.027
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 41.196
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 54.838
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 2,
+      "rangedWins": 2,
+      "draws": 0,
+      "durationMean": 38.187
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 54.448
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 69.285
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 31.869
+    },
+    {
+      "meleeId": "guardian",
+      "meleeName": "铁卫",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 39.337
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 24.965
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 47.346
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 26.933
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 32.181
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 55.665
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 39.35
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 2,
+      "rangedWins": 2,
+      "draws": 0,
+      "durationMean": 44.073
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 32.123
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 25.242
+    },
+    {
+      "meleeId": "blade_dancer",
+      "meleeName": "双刃舞者",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 31.762
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 23.087
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 26.229
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 11.644
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 25.81
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 29.525
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 19.956
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 24.317
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 20.787
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 23.052
+    },
+    {
+      "meleeId": "phantom",
+      "meleeName": "幻影刺客",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 22.044
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 32.035
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 68.371
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 29.158
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 32.944
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 67.788
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 35.146
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 57.217
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 26.994
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 29.165
+    },
+    {
+      "meleeId": "web_hunter",
+      "meleeName": "织网猎手",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 21.6
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "magician",
+      "rangedName": "魔术师",
+      "games": 4,
+      "meleeWins": 3,
+      "rangedWins": 1,
+      "draws": 0,
+      "durationMean": 32.654
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "demolitionist",
+      "rangedName": "爆破手",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 42.05
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "poisoner",
+      "rangedName": "毒药师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 17.319
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "frost_mage",
+      "rangedName": "冰术师",
+      "games": 4,
+      "meleeWins": 0,
+      "rangedWins": 4,
+      "draws": 0,
+      "durationMean": 34.925
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "stormcaller",
+      "rangedName": "雷术师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 39.758
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "boomeranger",
+      "rangedName": "回旋猎手",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 36.69
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "engineer",
+      "rangedName": "工程师",
+      "games": 4,
+      "meleeWins": 4,
+      "rangedWins": 0,
+      "draws": 0,
+      "durationMean": 41.637
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "cannoneer",
+      "rangedName": "重炮手",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 25.448
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "magnetist",
+      "rangedName": "磁力师",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 33.59
+    },
+    {
+      "meleeId": "counterpuncher",
+      "meleeName": "反击武者",
+      "rangedId": "swarmkeeper",
+      "rangedName": "蜂群使",
+      "games": 4,
+      "meleeWins": 1,
+      "rangedWins": 3,
+      "draws": 0,
+      "durationMean": 21.071
+    }
+  ]
+}

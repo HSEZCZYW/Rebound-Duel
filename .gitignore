@@ -1,0 +1,13 @@
+/dist/
+/release/
+/node_modules/
+/TASK.md
+/.codex/
+/.duck/
+/.tmp/
+/reports/browser-verification.json
+/reports/screenshots/
+.env
+.env.*
+!.env.example
+*.log

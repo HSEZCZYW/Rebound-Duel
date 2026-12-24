@@ -1,0 +1,20 @@
+{
+  "name": "rebound-duel",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "弹斗场 Rebound Duel · 原创 2D 小球自动对战游戏",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "start": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
+    "preview": "node scripts/serve.mjs --dir dist --port 4174",
+    "test": "node --test --test-isolation=none \"tests/*.test.mjs\"",
+    "simulate": "node scripts/simulate.mjs --label 最终参数 --compare reports/balance-baseline.json --out reports/balance.json --md reports/balance.md",
+    "simulate:roles": "node scripts/role-balance.mjs",
+    "verify:browser": "node scripts/browser-verify.mjs"
+  },
+  "engines": {
+    "node": ">=22.8.0"
+  }
+}
